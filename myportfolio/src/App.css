@@ -1,0 +1,349 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg,rgb(165, 220, 228), rgb(78, 249, 212));
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- NAVBAR ---------- */
+nav.navbar {
+  background: rgba(2, 27, 33, 0.699);
+  backdrop-filter: blur(8px);
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.nav-link {
+  color: white !important;
+  font-weight: 500;
+}
+.nav-link:hover {
+  color: red !important;
+  transition: 0.3s;
+}
+
+/* ---------- HOME ---------- */
+.home {
+  text-align: center;
+  padding: 100px 20px;
+}
+.home h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+.home p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* ---------- BUTTON ---------- */
+.btn-accent {
+  background:rgb(221, 67, 67);
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 10px 25px;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+.btn-accent:hover {
+  background:rgb(223, 72, 72);
+  transform: scale(1.05);
+}
+
+/* ---------- SECTIONS ---------- */
+.about, .skills, .contact {
+  background: rgba(255,255,255,0.1);
+  margin: 50px auto;
+  border-radius: 20px;
+  padding: 50px 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  max-width: 1000px;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.3s ease;
+}
+.about:hover, .skills:hover, .contact:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ---------- SECTION TITLE ---------- */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  color:white;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background:rgb(246, 93, 93);
+  margin: 10px auto 0;
+  border-radius: 10px;
+}
+
+/* --- ABOUT IMAGE ---*/
+.about img {
+  width: 280px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(114, 29, 29, 0.4);
+  display: block;
+  margin: 0 auto 20px;
+}
+.about .row {
+  align-items: center;
+}
+.about .col-md-6 {
+  text-align: center;
+}
+.about p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-left: -100px;  
+}
+.section-title {
+  font-weight: 700;
+  font-size: 2rem;
+  color:rgb(63, 60, 60);
+}
+
+.card {
+  transition: transform 0.3s ease,
+   box-shadow 0.3s ease;
+   text-align: center;
+   margin-right: 23px;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.education-card {
+  background:white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  text-align: center; /* Centers all inline content */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically centers the content */
+  align-items: center;     
+  min-height: 230px;       
+}
+
+.education-card h3 {
+  font-weight: bold;
+}
+
+.education-card p {
+  margin: 5px 0;
+}
+
+.education-container {
+  display: flex;
+  justify-content: center; /* Centers the cards horizontally */
+  gap: 30px; /* space between cards */
+  flex-wrap: wrap;
+}
+
+
+
+/* CSS */
+
+:root{
+  --badge-size: 44px;        /* size of circular icon */
+  --gap: 12px;               /* spacing between icon and text */
+  --radius: 999px;           /* pill radius */
+  --font-s: 14px;
+}
+
+/* container tweaks (optional) */
+.skill-list { gap: 12px; }
+
+/* Base style for each skill badge */
+.skill-logo{
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  color: white;
+  font-weight: 600;
+  font-size: var(--font-s);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  cursor: default;
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+  background: linear-gradient(135deg, rgb(100, 100, 168),rgb(25, 139, 200)); /* default */
+  align-self: center;
+  margin: 6px;
+}
+
+/* circular icon to the left using ::before */
+.skill-logo::before{
+  content: attr(data-emoji);      /* emoji or small glyph provided in HTML */
+  display: inline-grid;
+  place-items: center;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  font-size: 18px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.12) inset;
+  flex-shrink: 0;
+}
+
+/* hover / focus look */
+.skill-logo:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+}
+
+@media (max-width:420px){
+  .skill-logo{
+    padding: 10px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 90px;
+  }
+  .skill-logo::before{ width:48px;
+     height:48px; }
+}
+
+/* Tech-specific colors (override the default background) */
+.skill-logo[data-tech="html"]   { background: linear-gradient(135deg,rgb(166, 252, 6),rgb(145, 187, 101)); }
+.skill-logo[data-tech="css"]    { background: linear-gradient(135deg,pink,rgb(226, 13, 204)); }
+.skill-logo[data-tech="js"]     { background: linear-gradient(135deg,rgb(236, 236, 165),yellow); color: #222; }
+.skill-logo[data-tech="react"]  { background: linear-gradient(135deg,rgb(118, 221, 235),rgb(3, 83, 244)); color: #052a3a; }
+.skill-logo[data-tech="node"]   { background: linear-gradient(135deg,rgb(75, 204, 75),rgb(167, 241, 167)); }
+.skill-logo[data-tech="java"]   { background: linear-gradient(135deg,rgb(172, 13, 246),rgb(198, 144, 223)); }
+
+/* optional: make keyboard-focus visible for accessibility */
+.skill-logo:focus { outline: 3px solid rgba(255,255,255,.12); outline-offset: 3px; }
+
+
+/* ---- SKILLS --- */
+.skill-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 15px;
+  background: linear-gradient(145deg,white, white);
+  color: black;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+.skill-logo:hover {
+  background: linear-gradient(145deg, rgb(94, 91, 91), white);
+  /* color: #0e0d0d; */
+  transform: scale(1.1);
+}
+
+/* ---- CONTACT --- */
+.contact-info p {
+  margin: 5px 0;
+  font-weight: 500;
+  color:black;
+}
+.contact form input,
+.contact form textarea {
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  color:rgb(78, 76, 76);
+  width: 100%;
+  font-size: 1rem;
+}
+.contact form input:focus,
+.contact form textarea:focus {
+  outline: 2px solid rgb(226, 83, 83);
+}
+.contact button {
+  background: rgb(229, 114, 114);
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 10px 30px;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+.contact button:hover {
+  background: rgb(215, 5, 166);
+  transform: scale(1.05);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 0.9rem;
+}
+
+.skill-list {
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.skill-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-logo img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.skill-logo span {
+  font-weight: 600;
+  color:rgb(77, 74, 74)}
+
+.skill-logo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+  * {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+}
+
+ .about, .skills, .contact, .card,.container,.row {
+  overflow: hidden;
+}
